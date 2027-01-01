@@ -214,8 +214,8 @@ class ScannerApp(guikit.AsyncWindow):
         self.message_log = ttk_scrolled.ScrolledText(comms_frame, state=tk.DISABLED, wrap="word")
         self.message_log.pack(side=tk.TOP, expand=True, fill=tk.BOTH)
         # Add handlers for 'Ctrl-A' / select all
-        self.message_log.select_range = self.select_message_log_range  # ty: ignore[unresolved-attribute] -- we are adding this at run time
-        self.message_log.icursor = self.set_message_log_cursor  # ty: ignore[unresolved-attribute] -- we are adding this at run time
+        self.message_log.select_range = self.select_message_log_range  # ty: ignore[missing-attribute] -- we are adding this at run time
+        self.message_log.icursor = self.set_message_log_cursor  # ty: ignore[missing-attribute] -- we are adding this at run time
 
         # App commands
         action_frame = ttk.Frame(main, name="action_frame", borderwidth=0, relief=tk.SOLID)
