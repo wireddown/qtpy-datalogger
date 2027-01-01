@@ -126,7 +126,7 @@ include = ["src/qtpy_datalogger/sensor_node/snsr/node/classes.py"]
 
 [tool.ty.overrides.rules]
 invalid-argument-type = "ignore"
-invalid-return-type = "ignore"
+invalid-explicit-return = "ignore"
 missing-type-argument = "ignore"
 
 # Do not leave suppressions in example code which might be used in projects that use other type checkers
@@ -136,7 +136,7 @@ include = ["examples"]
 [tool.ty.overrides.rules]
 invalid-argument-type = "ignore"
 redundant-condition-strict = "ignore"
-unsound-return-statement = "ignore"
+unsound-return = "ignore"
 
 [tool.ty.src]
 exclude = [

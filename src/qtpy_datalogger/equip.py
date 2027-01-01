@@ -679,7 +679,7 @@ class CircupTool:
             for module, metadata in sorted(available_modules.items())
             if isinstance(metadata, LazyMetadata)
         }
-        return module_catalog  # ty: ignore[unsound-return-statement] -- the 'if isinstance' is sufficient
+        return module_catalog  # ty: ignore[unsound-return] -- the 'if isinstance' is sufficient
 
     @staticmethod
     def query_required_modules(
@@ -1382,7 +1382,7 @@ def _load_builtin_import_data() -> dict[str, Sequence[str]]:
     this_file = pathlib.Path(__file__)
     builtin_circuitpython_imports_file = this_file.with_name("builtin_circuitpython_modules.toml")
     builtin_circuitpython_imports = toml.load(builtin_circuitpython_imports_file)
-    return builtin_circuitpython_imports  # ty: ignore[unsound-return-statement] -- runtime type checking doesn't help in this case for some reason
+    return builtin_circuitpython_imports  # ty: ignore[unsound-return] -- runtime type checking doesn't help in this case for some reason
 
 
 def _create_notice_file_contents(allow_dev_version: bool) -> str:
