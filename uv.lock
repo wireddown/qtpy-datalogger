@@ -319,7 +319,7 @@ wheels = [
 
 [[package]]
 name = "circup"
-version = "3.1.0"
+version = "3.2.1"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "appdirs" },
@@ -329,9 +329,9 @@ dependencies = [
     { name = "toml" },
     { name = "update-checker" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/02/de/ad834458745ff4c6eadcb2bbd4143a04191b4c08a98eba9784efc5dee942/circup-3.1.0.tar.gz", hash = "sha256:1ee28df058842f39c142c42d202361cc177b22afb35e92b9583dee00a2ccbd47", size = 125982, upload-time = "2026-09-23T21:29:50.794Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/c3/94/ac32b10b6c9aba1fcbb81000e0caf9a6e2b19bb4733bffc8659465f34f22/circup-3.2.1.tar.gz", hash = "sha256:f6cb3811fbb2068270cfc5477962f21377cb5a51c974cadbf47a9ebb573db6e4", size = 134696, upload-time = "2026-11-19T14:36:41.668Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/50/a1/21c4266214e1e6d0eb5498d07c5be9442f6dce1190847a430213646b476e/circup-3.1.0-py3-none-any.whl", hash = "sha256:f3fabbfd9572f137c3c3a04745843d0d2921e1babd53cfd557b2bb51b441a4f6", size = 51110, upload-time = "2026-09-23T21:29:49.611Z" },
+    { url = "https://files.pythonhosted.org/packages/a8/57/57d415684fef7cb8009c28f5332d26a5d555d85cc90b91f67265c1225048/circup-3.2.1-py3-none-any.whl", hash = "sha256:093fca07f4e3b6cbb1526bd962313d6398ed75bbf9960ce467c9bbaf073e73cb", size = 54254, upload-time = "2026-11-19T14:36:40.263Z" },
 ]
 
 [[package]]
