@@ -474,6 +474,7 @@ class DataViewer(guikit.AsyncWindow):
                 ("CSV files", "*.csv"),
             ],
         )
+        file_path = file_path or AppState.canceled_file
         self.state.data_file = pathlib.Path(file_path)
 
     def reload_file(self, sender: tk.Widget) -> None:
@@ -496,6 +497,7 @@ class DataViewer(guikit.AsyncWindow):
                 ("CSV files", "*.csv"),
             ],
         )
+        file_name = file_name or AppState.canceled_file
         file_path = pathlib.Path(file_name)
         if file_path == AppState.canceled_file:
             return
