@@ -1139,7 +1139,7 @@ class ThemeCatalog:
             overrides = style.map(style_name, style_key)
             states = ()
             if issubclass(type(widget), _ttkWidget):
-                states = widget.state()  # ty: ignore [unresolved-attribute] -- we type check for this call at runtime
+                states = widget.state()  # ty: ignore [missing-attribute] -- we type check for this call at runtime
             special_cases = {"hover", "disabled"}
             active_cases = special_cases.intersection(states)
             if active_cases:
@@ -1467,7 +1467,7 @@ def image_from_icon(
     size = max(scale_to_height, scale_to_width)
     options = RenderOptions().merge(pad_factor=0, y_bias=-0.01)
     font_awesome_icon = FontAwesomeIcon(name, size=size, color=fill, options=options)
-    return font_awesome_icon.image  # ty: ignore[invalid-return-type] -- 'image' is a PIL.PhotoImage which claims drop-in compatibility
+    return font_awesome_icon.image  # ty: ignore[invalid-explicit-return] -- 'image' is a PIL.PhotoImage which claims drop-in compatibility
 
 
 def image_from_svg(
