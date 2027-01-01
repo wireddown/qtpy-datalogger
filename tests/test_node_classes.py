@@ -2,6 +2,8 @@
 
 import json
 import pathlib
+from types import SimpleNamespace
+from unittest.mock import patch
 
 import pytest
 
@@ -138,14 +140,45 @@ def test_host_build_descriptor() -> None:
     assert descriptor
 
 
-@pytest.mark.xfail(reason="The Settings singleton needs a fake or mock -- see #199", strict=True)
-def test_node_build_descriptor(monkeypatch: pytest.MonkeyPatch) -> None:
+@pytest.fixture
+def node_settings() -> SimpleNamespace:
+    """Provide the descriptor and live status values normally read from the board."""
+    return SimpleNamespace(
+        mqtt_client_id="node-12ab34cd56ef",
+        serial_number="12ab34cd56ef",
+        board_id="test_board",
+        micropython_base="3.11.0",
+        python_implementation="circuitpython-9.2.1",
+        ip_address="192.0.2.1",
+        notice_info=node_classes.NoticeInformation("test", "1.0.0", "abc1234", "2025-03-12T22:10:22Z"),
+        used_kb=12.5,
+        free_kb=64.0,
+        cpu_temperature=23.5,
+    )
+
+
+def test_node_build_descriptor(monkeypatch: pytest.MonkeyPatch, node_settings: SimpleNamespace) -> None:
     """Does the node-side usage match the shared classes' definitions?"""
     # Support looking up sensor_node modules from the node's perspective (where 'snsr' is a package)
     sensor_node_root = pathlib.Path(__file__).parent.parent.joinpath("src", "qtpy_datalogger", "sensor_node")
     monkeypatch.syspath_prepend(sensor_node_root)
 
-    from qtpy_datalogger.sensor_node.snsr.handlers import get_descriptor_payload as node_build_descriptor
+    # Settings initializes the board at import time. snsr.core also imports analogio
+    # directly, even though building a descriptor needs no analog inputs.
+    modules = {"snsr.settings": SimpleNamespace(settings=node_settings), "analogio": SimpleNamespace(AnalogIn=object)}
+    with patch.dict("sys.modules", modules):
+        from qtpy_datalogger.sensor_node.snsr.handlers import get_descriptor_payload
 
-    descriptor_payload = node_build_descriptor("descriptor/topic")
-    assert descriptor_payload
+        payload = get_descriptor_payload("descriptor/topic").as_dict()
+
+    assert payload["descriptor"] == {
+        "node_id": node_settings.mqtt_client_id,
+        "serial_number": node_settings.serial_number,
+        "hardware_name": node_settings.board_id,
+        "system_name": "python-3.11.0",
+        "python_implementation": node_settings.python_implementation,
+        "ip_address": node_settings.ip_address,
+        "notice": node_settings.notice_info.as_dict(),
+    }
+    assert payload["sender"]["descriptor_topic"] == "descriptor/topic"
+    assert payload["sender"]["status"] == {"used_memory": "12.500", "free_memory": "64.000", "cpu_temperature": "23.5"}
