@@ -3,7 +3,7 @@ name = "qtpy-datalogger"
 version = "1.0.17"
 description = "A remote control and data acquisition system using Adafruit QT Py S3"
 readme = "README.md"
-requires-python = ">=3.11,<4.0"
+requires-python = ">=3.11.5,<4.0"
 license = "Apache-2.0"
 authors = [
     {name = "Down to the Wire", email = "all.wired.down@gmail.com"},
@@ -26,6 +26,7 @@ classifiers = [
     "Programming Language :: Python :: 3.12",
     "Programming Language :: Python :: 3.13",
     "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: 3.15",
     "Topic :: Scientific/Engineering",
     "Topic :: Software Development :: Embedded Systems",
     "Topic :: Software Development :: User Interfaces",
