@@ -62,4 +62,7 @@ tags:
 :fontawesome-brands-python:{ .lg .middle .qtpy }&nbsp; __Python 3.14__
 { .card }
 
+:fontawesome-brands-python:{ .lg .middle .qtpy }&nbsp; __Python 3.15__
+{ .card }
+
 </div>
